@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-11-01",
+  "lastUpdated": "2026-12-02",
   "nbcRate": 0.020909999999999998,
   "baselineCredit": 0.0814,
   "sbpExportRate": 0.075,
-  "nscRate": 0.02781,
+  "nscRate": 0.02804,
   "fixed": {
     "baseServiceStandard": 0.8049999999999999,
     "baseServiceFERA": 0.4,

@@ -5,7 +5,9 @@
     "baselineCredit": 0.10108,
     "climateCredit": 86.00,
     "nscRate": 0.03500,
-    "sbpExportRate": 0.06500
+    "sbpExportRate": 0.06500,
+    "careDailyCharge": 0.19700,
+    "careNbcRate": 0.00573
   },
   "plans": {
     "Domestic": {

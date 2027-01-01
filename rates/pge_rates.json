@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2027-01-01",
   "nbcRate": 0.020909999999999998,
-  "baselineCredit": 0.0814,
+  "baselineCredit": 0.08086,
   "sbpExportRate": 0.075,
-  "nscRate": 0.02804,
+  "nscRate": 0.0284,
   "fixed": {
     "baseServiceStandard": 0.8049999999999999,
     "baseServiceFERA": 0.4,
@@ -75,48 +75,48 @@
     },
     "E-TOU-D": {
       "summer": {
-        "onPeak": 0.47708,
-        "offPeak": 0.34212
+        "onPeak": 0.47699,
+        "offPeak": 0.34203
       },
       "winter": {
-        "onPeak": 0.38747,
-        "offPeak": 0.34886
+        "onPeak": 0.38738,
+        "offPeak": 0.34877
       }
     },
     "E-ELEC": {
       "summer": {
-        "onPeak": 0.55214,
-        "offPeak": 0.39026,
-        "superOffPeak": 0.33358
+        "onPeak": 0.5454,
+        "offPeak": 0.38352,
+        "superOffPeak": 0.32684
       },
       "winter": {
-        "onPeak": 0.32063,
-        "offPeak": 0.29854,
-        "superOffPeak": 0.28468
+        "onPeak": 0.31389,
+        "offPeak": 0.2918,
+        "superOffPeak": 0.27794
       }
     },
     "EV2-A": {
       "summer": {
-        "onPeak": 0.53809,
-        "offPeak": 0.4276,
-        "superOffPeak": 0.22558
+        "onPeak": 0.52971,
+        "offPeak": 0.41922,
+        "superOffPeak": 0.21721
       },
       "winter": {
-        "onPeak": 0.41099,
-        "offPeak": 0.39428,
-        "superOffPeak": 0.22558
+        "onPeak": 0.4026,
+        "offPeak": 0.3859,
+        "superOffPeak": 0.21721
       }
     },
     "EV-B": {
       "summer": {
-        "onPeak": 0.62131,
-        "offPeak": 0.3772,
-        "superOffPeak": 0.26465
+        "onPeak": 0.62619,
+        "offPeak": 0.3820800000000001,
+        "superOffPeak": 0.26953000000000005
       },
       "winter": {
-        "onPeak": 0.43877999999999995,
-        "offPeak": 0.30677,
-        "superOffPeak": 0.23503999999999997
+        "onPeak": 0.4436500000000001,
+        "offPeak": 0.31164000000000003,
+        "superOffPeak": 0.23991
       }
     },
     "E-1 tiered": {

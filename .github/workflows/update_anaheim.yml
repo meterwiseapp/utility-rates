@@ -49,4 +49,9 @@ jobs:
           git add rates/anaheim_rates.json
           # Commit only if there are changes; '|| exit 0' prevents failure if no changes
           git commit -m "Automated Anaheim rate update: $(date)" || exit 0
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push race detected (attempt $i/5), retrying..."
+            sleep $((i * 3))
+          done
+          exit 1

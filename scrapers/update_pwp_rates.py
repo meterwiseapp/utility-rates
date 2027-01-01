@@ -101,101 +101,105 @@ def fetch_html(verbose: bool) -> str:
 def parse_pwp_rates(html: str, verbose: bool) -> dict:
     soup = BeautifulSoup(html, "html.parser")
     text = soup.get_text()
-    
-# ---------------------------------------------------------
-# 1. ELECTRIC EXTRACTION (Schedule R-1)
-# ---------------------------------------------------------
-log("Parsing Residential Electric (Schedule R-1)...", verbose)
 
-res_match = re.search(r"RESIDENTIAL\s*\(R-1/R-2\)([\s\S]*?)SMALL\s+COMMERCIAL", text, re.IGNORECASE)
-elec_text = res_match.group(1) if res_match else text
+    # ---------------------------------------------------------
+    # 1. ELECTRIC EXTRACTION (Schedule R-1)
+    # ---------------------------------------------------------
+    log("Parsing Residential Electric (Schedule R-1)...", verbose)
 
-cust_match = re.search(r"Customer Charges\s+\$([\d\.]+)", elec_text)
-grid_match = re.search(r"Grid Access Charge\s+\$([\d\.]+)", elec_text)
-energy_match = re.search(r"Energy Charge\s+([\d\.]+)¢", elec_text)
-trans_match = re.search(r"Transmission Charge\s+([\d\.]+)¢", elec_text)
+    res_match = re.search(r"RESIDENTIAL\s*\(R-1/R-2\)([\s\S]*?)SMALL\s+COMMERCIAL", text, re.IGNORECASE)
+    elec_text = res_match.group(1) if res_match else text
 
-# PWP's table puts the ¢ rate BEFORE each tier label (e.g. "4.170¢ First 350 kWh per month")
-t1_dist = (
-    re.search(r"([\d\.]+)¢\s*First 350 kWh per month", elec_text)
-    or re.search(r"First 350 kWh per month\s+([\d\.]+)¢", elec_text)
-)
-t2_dist = (
-    re.search(r"([\d\.]+)¢\s*Next 400 kWh per month", elec_text)
-    or re.search(r"Next 400 kWh per month\s+([\d\.]+)¢", elec_text)
-)
-t3_dist = (
-    re.search(r"([\d\.]+)¢\s*All additional kWh per month", elec_text)
-    or re.search(r"All additional kWh per month\s+([\d\.]+)¢", elec_text)
-)
+    cust_match = re.search(r"Customer Charges\s+\$([\d\.]+)", elec_text)
+    grid_match = re.search(r"Grid Access Charge\s+\$([\d\.]+)", elec_text)
+    energy_match = re.search(r"Energy Charge\s+([\d\.]+)¢", elec_text)
+    trans_match = re.search(r"Transmission Charge\s+([\d\.]+)¢", elec_text)
 
-customer_charge = float(cust_match.group(1)) if cust_match else 11.00
-grid_access_charge = float(grid_match.group(1)) if grid_match else 6.50
-energy_rate = float(energy_match.group(1)) / 100.0 if energy_match else 0.100825
-trans_rate = float(trans_match.group(1)) / 100.0 if trans_match else 0.016090
-t1_dist_rate = float(t1_dist.group(1)) / 100.0 if t1_dist else 0.035050
-t2_dist_rate = float(t2_dist.group(1)) / 100.0 if t2_dist else 0.140180
-t3_dist_rate = float(t3_dist.group(1)) / 100.0 if t3_dist else 0.252330
-
-if not (0.0 < t1_dist_rate < t2_dist_rate < t3_dist_rate):
-    raise ValueError(
-        f"Sanity check failed for PWP distribution tiers: "
-        f"T1={t1_dist_rate:.5f}, T2={t2_dist_rate:.5f}, T3={t3_dist_rate:.5f}"
+    # PWP's table puts the ¢ rate BEFORE each tier label (e.g. "4.170¢ First 350 kWh per month")
+    t1_dist = (
+        re.search(r"([\d\.]+)¢\s*First 350 kWh per month", elec_text)
+        or re.search(r"First 350 kWh per month\s+([\d\.]+)¢", elec_text)
+    )
+    t2_dist = (
+        re.search(r"([\d\.]+)¢\s*Next 400 kWh per month", elec_text)
+        or re.search(r"Next 400 kWh per month\s+([\d\.]+)¢", elec_text)
+    )
+    t3_dist = (
+        re.search(r"([\d\.]+)¢\s*All additional kWh per month", elec_text)
+        or re.search(r"All additional kWh per month\s+([\d\.]+)¢", elec_text)
     )
 
-# ---------------------------------------------------------
-# 2. WATER EXTRACTION (Single Family 3/4" Meter)
-# ---------------------------------------------------------
-log("Parsing Residential Water (Single Family)...", verbose)
+    customer_charge = float(cust_match.group(1)) if cust_match else 11.00
+    grid_access_charge = float(grid_match.group(1)) if grid_match else 6.50
+    energy_rate = float(energy_match.group(1)) / 100.0 if energy_match else 0.100825
+    trans_rate = float(trans_match.group(1)) / 100.0 if trans_match else 0.016090
+    t1_dist_rate = float(t1_dist.group(1)) / 100.0 if t1_dist else 0.035050
+    t2_dist_rate = float(t2_dist.group(1)) / 100.0 if t2_dist else 0.140180
+    t3_dist_rate = float(t3_dist.group(1)) / 100.0 if t3_dist else 0.252330
 
-water_meter = re.search(r"¾\s*\"\s+\$([\d\.]+)", text)
-sfr_t1 = re.search(r"Tier 1\s+0-7\s+\$([\d\.]+)", text)
-sfr_t2 = re.search(r"Tier 2\s+7-29\s+\$([\d\.]+)", text)
-sfr_t3 = re.search(r"Tier 3\s+Over 29\s+\$([\d\.]+)", text)
+    if not (0.0 < t1_dist_rate < t2_dist_rate < t3_dist_rate):
+        raise ValueError(
+            f"Sanity check failed for PWP distribution tiers: "
+            f"T1={t1_dist_rate:.5f}, T2={t2_dist_rate:.5f}, T3={t3_dist_rate:.5f}"
+        )
 
-water_meter_charge = float(water_meter.group(1)) if water_meter else 47.15
-w_t1 = float(sfr_t1.group(1)) if sfr_t1 else 2.74458
-w_t2 = float(sfr_t2.group(1)) if sfr_t2 else 7.23544
-w_t3 = float(sfr_t3.group(1)) if sfr_t3 else 7.86867
+    log(f"  • Electric Fixed: Customer=${customer_charge:.2f}, GridAccess=${grid_access_charge:.2f}", verbose)
+    log(f"  • Energy Base: ${energy_rate:.6f}/kWh, Transmission: ${trans_rate:.6f}/kWh", verbose)
+    log(f"  • Distribution Tiers: T1=${t1_dist_rate:.6f}, T2=${t2_dist_rate:.6f}, T3=${t3_dist_rate:.6f}", verbose)
 
-log(f"  • Water Meter Fee: ${water_meter_charge:.2f}/mo", verbose)
-log(f"  • Water Tiers ($/HCF): T1=${w_t1:.5f}, T2=${w_t2:.5f}, T3=${w_t3:.5f}", verbose)
-    
-# Assemble Structured JSON Object
-return {
-    "lastUpdated": datetime.now().strftime("%Y-%m-%d"),
-    "utility": "PWP",
-    "electric": {
-        "fixed": {
-            "customerCharge": customer_charge,
-            "gridAccessCharge": grid_access_charge,
-            "taxRate": 0.07872
+    # ---------------------------------------------------------
+    # 2. WATER EXTRACTION (Single Family 3/4" Meter)
+    # ---------------------------------------------------------
+    log("Parsing Residential Water (Single Family)...", verbose)
+
+    water_meter = re.search(r"¾\s*\"\s+\$([\d\.]+)", text)
+    sfr_t1 = re.search(r"Tier 1\s+0-7\s+\$([\d\.]+)", text)
+    sfr_t2 = re.search(r"Tier 2\s+7-29\s+\$([\d\.]+)", text)
+    sfr_t3 = re.search(r"Tier 3\s+Over 29\s+\$([\d\.]+)", text)
+
+    water_meter_charge = float(water_meter.group(1)) if water_meter else 47.15
+    w_t1 = float(sfr_t1.group(1)) if sfr_t1 else 2.74458
+    w_t2 = float(sfr_t2.group(1)) if sfr_t2 else 7.23544
+    w_t3 = float(sfr_t3.group(1)) if sfr_t3 else 7.86867
+
+    log(f"  • Water Meter Fee: ${water_meter_charge:.2f}/mo", verbose)
+    log(f"  • Water Tiers ($/HCF): T1=${w_t1:.5f}, T2=${w_t2:.5f}, T3=${w_t3:.5f}", verbose)
+
+    # Assemble Structured JSON Object
+    return {
+        "lastUpdated": datetime.now().strftime("%Y-%m-%d"),
+        "utility": "PWP",
+        "electric": {
+            "fixed": {
+                "customerCharge": customer_charge,
+                "gridAccessCharge": grid_access_charge,
+                "taxRate": 0.07872
+            },
+            "energyCharge": energy_rate,
+            "transmissionCharge": trans_rate,
+            "distribution": {
+                "tier1": t1_dist_rate,
+                "tier2": t2_dist_rate,
+                "tier3": t3_dist_rate
+            },
+            "limits": {
+                "tier1": 350.0,
+                "tier2": 750.0
+            }
         },
-        "energyCharge": energy_rate,
-        "transmissionCharge": trans_rate,
-        "distribution": {
-            "tier1": t1_dist_rate,
-            "tier2": t2_dist_rate,
-            "tier3": t3_dist_rate
-        },
-        "limits": {
-            "tier1": 350.0,
-            "tier2": 750.0
-        }
-    },
-    "water": {
-        "monthlyMeterCharge": water_meter_charge,
-        "limits": {
-            "tier1": 7.0,
-            "tier2": 29.0
-        },
-        "rates": {
-            "tier1": w_t1,
-            "tier2": w_t2,
-            "tier3": w_t3
+        "water": {
+            "monthlyMeterCharge": water_meter_charge,
+            "limits": {
+                "tier1": 7.0,
+                "tier2": 29.0
+            },
+            "rates": {
+                "tier1": w_t1,
+                "tier2": w_t2,
+                "tier3": w_t3
+            }
         }
     }
-}
 
 
 def display_comparison(new_data: dict):

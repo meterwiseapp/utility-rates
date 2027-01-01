@@ -35,26 +35,67 @@ def parse_args():
 
 def fetch_html(verbose: bool) -> str:
     log(f"Fetching HTML from: {URL}", verbose)
-    
-    session = requests.Session()
+
+    ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+        "User-Agent": ua,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9",
-        "Accept-Encoding": "gzip, deflate, br",
-        "Connection": "keep-alive",
-        "Upgrade-Insecure-Requests": "1",
-        "Sec-Fetch-Dest": "document",
-        "Sec-Fetch-Mode": "navigate",
-        "Sec-Fetch-Site": "none",
-        "Sec-Fetch-User": "?1",
-        "Cache-Control": "max-age=0"
+        "Accept-Encoding": "gzip, deflate",
     }
-    
-    response = session.get(URL, headers=headers, timeout=20)
-    response.raise_for_status()
-    log(f"Successfully received {len(response.text)} bytes (HTTP {response.status_code})", verbose)
-    return response.text
+
+    # Strategy 1: Direct requests
+    try:
+        session = requests.Session()
+        response = session.get(URL, headers=headers, timeout=20)
+        if response.status_code == 200 and len(response.text) > 1000:
+            log(f"Direct fetch succeeded ({len(response.text)} bytes)", verbose)
+            return response.text
+        print(f"[!] PWP Strategy 1 (Direct) HTTP {response.status_code}")
+    except Exception as e:
+        print(f"[!] PWP Strategy 1 (Direct) failed: {e}")
+
+    # Strategy 2: curl_cffi Chrome TLS impersonation
+    try:
+        from curl_cffi import requests as cffi_requests
+        response = cffi_requests.get(URL, impersonate="chrome", timeout=20)
+        if response.status_code == 200 and len(response.text) > 1000:
+            log(f"curl_cffi fetch succeeded ({len(response.text)} bytes)", verbose)
+            return response.text
+        print(f"[!] PWP Strategy 2 (curl_cffi) HTTP {response.status_code}")
+    except Exception as e:
+        print(f"[!] PWP Strategy 2 (curl_cffi) failed: {e}")
+
+    # Strategy 3: Headless Chromium (Playwright)
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(user_agent=ua, locale="en-US")
+            page = context.new_page()
+            page.goto(URL, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(3000)
+            html = page.content()
+            browser.close()
+            if len(html) > 1000 and ("Schedule R-1" in html or "Customer Charges" in html):
+                log(f"Playwright fetch succeeded ({len(html)} bytes)", verbose)
+                return html
+            print(f"[!] PWP Strategy 3 (Playwright) unexpected content ({len(html)} bytes)")
+    except Exception as e:
+        print(f"[!] PWP Strategy 3 (Playwright) failed: {e}")
+
+    # Strategy 4: Jina Reader Gateway fallback
+    try:
+        gateway_url = f"https://r.jina.ai/{URL}"
+        response = requests.get(gateway_url, headers={"User-Agent": ua}, timeout=25)
+        if response.status_code == 200 and len(response.text) > 500:
+            log(f"Gateway fetch succeeded ({len(response.text)} bytes)", verbose)
+            return response.text
+        print(f"[!] PWP Strategy 4 (Gateway) HTTP {response.status_code}")
+    except Exception as e:
+        print(f"[!] PWP Strategy 4 (Gateway) failed: {e}")
+
+    raise RuntimeError("All PWP fetch strategies failed.")
 
 
 def parse_pwp_rates(html: str, verbose: bool) -> dict:

@@ -1,7 +1,7 @@
 {
-  "version": 10,
+  "version": 11,
   "utility": "LADWP",
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2027-01-01",
   "periods": {
     "janMar": [
       1,
@@ -29,9 +29,9 @@
   "electric": {
     "standard": {
       "janMar": {
-        "tier1": 0.24771,
-        "tier2": 0.3063,
-        "tier3": 0.3063,
+        "tier1": 0.27219,
+        "tier2": 0.33078,
+        "tier3": 0.33078,
         "baseTier1": 0.07142,
         "baseTier2": 0.13001,
         "baseTier3": 0.13001
@@ -71,9 +71,9 @@
     },
     "tou": {
       "janMar": {
-        "tier1": 0.27647,
-        "tier2": 0.27647,
-        "tier3": 0.25293
+        "tier1": 0.30095,
+        "tier2": 0.30095,
+        "tier3": 0.27741
       },
       "aprMay": {
         "tier1": 0.27238,
@@ -102,22 +102,22 @@
   },
   "water": {
     "janMar": {
-      "tier1": 12.495,
-      "tier2": 14.681,
-      "tier3": 15.427,
-      "tier4": 17.522
+      "tier1": 11.944,
+      "tier2": 14.169,
+      "tier3": 15.601,
+      "tier4": 15.601
     },
     "aprMay": {
-      "tier1": 12.495,
-      "tier2": 14.681,
-      "tier3": 15.427,
-      "tier4": 17.522
+      "tier1": 11.944,
+      "tier2": 14.169,
+      "tier3": 15.601,
+      "tier4": 15.601
     },
     "june": {
-      "tier1": 12.495,
-      "tier2": 14.681,
-      "tier3": 15.427,
-      "tier4": 17.522
+      "tier1": 11.944,
+      "tier2": 14.169,
+      "tier3": 15.601,
+      "tier4": 15.601
     },
     "julSep": {
       "tier1": 11.794,

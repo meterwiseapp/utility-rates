@@ -1,18 +1,18 @@
 {
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2027-01-01",
   "utility": "PWP",
   "electric": {
     "fixed": {
-      "customerCharge": 11.0,
-      "gridAccessCharge": 6.5,
+      "customerCharge": 12.6,
+      "gridAccessCharge": 7.5,
       "taxRate": 0.07872
     },
-    "energyCharge": 0.100825,
+    "energyCharge": 0.09380000000000001,
     "transmissionCharge": 0.01609,
     "distribution": {
-      "tier1": 0.03505,
-      "tier2": 0.14018,
-      "tier3": 0.25233
+      "tier1": 0.0417,
+      "tier2": 0.16682,
+      "tier3": 0.30027000000000004
     },
     "limits": {
       "tier1": 350.0,

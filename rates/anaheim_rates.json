@@ -1,32 +1,46 @@
 {
-  "lastUpdated": "2026-08-17",
+  "lastUpdated": "2027-01-01",
   "utility": "Anaheim Public Utilities",
   "electric": {
-    "customerChargeMonthly": 8.00,
+    "customerChargeMonthly": 8.0,
     "tier1DailyKwh": 10.0,
-    "tier1Rate": 0.14000,
-    "tier2Rate": 0.21490,
-    "sbpExportRate": 0.05940,
-    "nscRate": 0.03850,
+    "tier1Rate": 0.14,
+    "tier2Rate": 0.2149,
+    "sbpExportRate": 0.0477,
+    "nscRate": 0.0385,
     "tou": {
-      "summer": { "onPeak": 0.33220, "offPeak": 0.16650 },
-      "winter": { "onPeak": 0.31250, "offPeak": 0.16150, "superOffPeak": 0.12000 }
+      "summer": {
+        "onPeak": 0.3322,
+        "offPeak": 0.1665
+      },
+      "winter": {
+        "onPeak": 0.3125,
+        "offPeak": 0.1615,
+        "superOffPeak": 0.12
+      }
     },
     "touEV": {
-      "summer": { "onPeak": 0.26000, "offPeak": 0.10350 },
-      "winter": { "onPeak": 0.25630, "offPeak": 0.10200, "superOffPeak": 0.10200 }
+      "summer": {
+        "onPeak": 0.26,
+        "offPeak": 0.1035
+      },
+      "winter": {
+        "onPeak": 0.2563,
+        "offPeak": 0.102,
+        "superOffPeak": 0.102
+      }
     }
   },
   "water": {
-    "meterChargeMonthly": 19.80,
+    "meterChargeMonthly": 19.8,
     "limits": {
       "tier1": 10.0,
       "tier2": 25.0
     },
     "rates": {
-      "tier1": 2.68400,
-      "tier2": 4.18200,
-      "tier3": 6.08500
+      "tier1": 2.684,
+      "tier2": 4.182,
+      "tier3": 6.085
     }
   }
 }

@@ -46,4 +46,9 @@ jobs:
           
           git add rates/gwp_rates.json
           git commit -m "Automated GWP rate update: $(date)" || exit 0
-          git push
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push race detected (attempt $i/5), retrying..."
+            sleep $((i * 3))
+          done
+          exit 1

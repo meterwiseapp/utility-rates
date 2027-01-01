@@ -21,25 +21,8 @@ GATEWAY_URL = f"https://r.jina.ai/{URL}"
 
 # --- ROBUST PATH RESOLUTION ---
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-if os.path.basename(SCRIPT_DIR) == "scripts":
-    ROOT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
-else:
-    ROOT_DIR = SCRIPT_DIR
-
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
-
-CANDIDATE_PATHS = [
-    os.path.join(ROOT_DIR, "rates", "gwp_rates.json"),
-    os.path.join(ROOT_DIR, "gwp_rates.json"),
-    os.path.join(SCRIPT_DIR, "gwp_rates.json")
-]
-
-OUTPUT_FILE = CANDIDATE_PATHS[0]
-for p in CANDIDATE_PATHS:
-    if os.path.exists(p):
-        OUTPUT_FILE = p
-        break
+ROOT_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, ".."))
+OUTPUT_FILE = os.path.normpath(os.path.join(ROOT_DIR, "rates", "gwp_rates.json"))
 
 
 class RateChangeRecord:

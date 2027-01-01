@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2027-01-01",
   "utility": "GWP",
   "electric": {
     "dailyCustomerCharge": 0.75,
-    "taxRate": 0.070,
+    "taxRate": 0.07,
     "highSeasonMonths": [
       7,
       8,
@@ -27,10 +27,10 @@
     "tou": {
       "highSeason": {
         "peak": 0.6839,
-        "offPeak": 0.2280
+        "offPeak": 0.228
       },
       "lowSeason": {
-        "peak": 0.5700,
+        "peak": 0.57,
         "offPeak": 0.1901
       }
     }
@@ -42,7 +42,7 @@
       "tier2": 15.0
     },
     "rates": {
-      "tier1": 2.80,
+      "tier1": 2.8,
       "tier2": 4.11,
       "tier3": 4.28
     }
